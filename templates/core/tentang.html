@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block judul %}Tentang{% endblock %}
+{% block isi %}
+<div class="kepala"><div class="container"><h1>Tentang {{ SITUS.nama }}</h1><p class="mb-0">{{ SITUS.slogan }}</p></div></div>
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <h2 class="judul-seksi">Kenapa website ini dibuat</h2>
+      <p>Petani sering harus datang ke kios hanya untuk menanyakan pupuk apa yang ada. Kalau stoknya kosong, waktu dan ongkos jalan terbuang.</p>
+      <p>Di {{ SITUS.nama }}, jenis pupuk, kandungan, ukuran kemasan, harga, dan stok bisa dicek dulu dari ponsel. Website ini hanya katalog, belum melayani pembelian online.</p>
+      <h2 class="judul-seksi mt-4">Visi</h2>
+      <p>Petani mudah mendapat informasi pupuk yang jelas.</p>
+      <h2 class="judul-seksi mt-4">Tujuan</h2>
+      <ul><li>Menampilkan produk pupuk dengan keterangan yang mudah dipahami.</li><li>Membagikan info seputar pemupukan.</li></ul>
+    </div>
+    <div class="col-lg-5">
+      <h2 class="judul-seksi">Yang bisa dilakukan di sini</h2>
+      <ul><li>Melihat katalog menurut jenis pupuk.</li><li>Mencari pupuk menurut nama atau kandungan.</li><li>Bertanya lewat formulir kontak.</li><li>Mengelola produk setelah masuk.</li></ul>
+    </div>
+  </div>
+  <h2 class="judul-seksi mt-5">Tim pengelola</h2>
+  <div class="row g-3 text-center">
+    <div class="col-6 col-lg-3"><div class="card kartu h-100"><div class="card-body"><div class="avatar">1</div><h3 class="h6">Anggota 1</h3><p class="small text-secondary mb-0">Ketua &amp; Backend</p></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kartu h-100"><div class="card-body"><div class="avatar">2</div><h3 class="h6">Anggota 2</h3><p class="small text-secondary mb-0">Frontend &amp; Desain</p></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kartu h-100"><div class="card-body"><div class="avatar">3</div><h3 class="h6">Anggota 3</h3><p class="small text-secondary mb-0">Database &amp; Admin</p></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card kartu h-100"><div class="card-body"><div class="avatar">4</div><h3 class="h6">Anggota 4</h3><p class="small text-secondary mb-0">Konten &amp; Pengujian</p></div></div></div>
+  </div>
+</div>
+{% endblock %}

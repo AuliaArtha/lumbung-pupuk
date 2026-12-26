@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load situs %}
+{% block judul %}{{ berita.judul }}{% endblock %}
+{% block isi %}
+<article class="container py-4 kotak-baca">
+  <a href="{% url 'berita:daftar' %}">← Kembali ke daftar</a>
+  <div class="mt-3"><a class="badge label-kategori" href="{% url 'berita:daftar' %}?kategori={{ berita.kategori.slug }}">{{ berita.kategori }}</a></div>
+  <h1 class="mt-2">{{ berita.judul }}</h1>
+  <p class="text-secondary">Oleh {{ berita.penulis.username }} · {{ berita.dibuat|date:"j F Y, H.i" }} WIB</p>
+  {% if berita|bisa_dikelola:user %}
+    <div class="mb-3 d-flex gap-2">
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'berita:ubah' berita.slug %}">Ubah</a>
+      <a class="btn btn-sm btn-outline-danger" href="{% url 'berita:hapus' berita.slug %}">Hapus</a>
+    </div>
+  {% endif %}
+  {% if berita.gambar %}<img class="img-fluid rounded mb-4 w-100" src="{{ berita.gambar.url }}" alt="{{ berita.judul }}">{% endif %}
+  <p class="lead">{{ berita.ringkasan }}</p>
+  <div class="isi-berita">{{ berita.isi|linebreaks }}</div>
+</article>
+{% if terkait %}
+<div class="container">
+  <h2 class="judul-seksi">Berita terkait</h2>
+  <div class="row g-4">{% for berita in terkait %}<div class="col-md-6 col-lg-4">{% include "_kartu_berita.html" %}</div>{% endfor %}</div>
+</div>
+{% endif %}
+{% endblock %}

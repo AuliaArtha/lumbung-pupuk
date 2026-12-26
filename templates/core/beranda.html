@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block isi %}
+<section class="hero" style="--latar: url('{% static 'img/hero.svg' %}')">
+  <div class="container py-5">
+    <div class="col-lg-7 py-lg-5">
+      <h1 class="display-5 fw-bold">{{ SITUS.nama }}</h1>
+      <p class="lead">Katalog pupuk untuk petani. Cek jenis, kandungan, ukuran kemasan, dan stok sebelum datang ke kios.</p>
+      <a class="btn btn-warning btn-lg" href="{% url 'katalog:daftar' %}">Lihat katalog</a>
+      <a class="btn btn-outline-light btn-lg" href="{% url 'kontak:kontak' %}">Tanya kami</a>
+    </div>
+  </div>
+</section>
+<div class="container">
+  <section class="mt-4">
+    <h2 class="judul-seksi">Jenis pupuk</h2>
+    <div class="d-flex flex-wrap gap-2">
+      {% for j in jenis_list %}<a class="btn btn-outline-success" href="{% url 'katalog:daftar' %}?jenis={{ j.slug }}">{{ j.nama }} ({{ j.jumlah }})</a>{% endfor %}
+    </div>
+  </section>
+  <section class="mt-5">
+    <div class="d-flex justify-content-between align-items-center"><h2 class="judul-seksi">Produk terbaru</h2><a href="{% url 'katalog:daftar' %}">Semua produk</a></div>
+    <div class="row g-4">
+      {% for pupuk in pupuk_terbaru %}<div class="col-md-6 col-lg-4">{% include "_kartu_pupuk.html" %}</div>
+      {% empty %}<p class="text-secondary">Belum ada produk.</p>{% endfor %}
+    </div>
+  </section>
+  <section class="mt-5">
+    <div class="d-flex justify-content-between align-items-center"><h2 class="judul-seksi">Info tani</h2><a href="{% url 'berita:daftar' %}">Semua info</a></div>
+    <div class="row g-4">
+      {% for berita in berita_terbaru %}<div class="col-md-6 col-lg-4">{% include "_kartu_berita.html" %}</div>
+      {% empty %}<p class="text-secondary">Belum ada info.</p>{% endfor %}
+    </div>
+  </section>
+  <section class="mt-5">
+    <div class="d-flex justify-content-between align-items-center"><h2 class="judul-seksi">Galeri</h2><a href="{% url 'galeri:daftar' %}">Buka galeri</a></div>
+    <div class="row g-3">
+      {% for foto in foto_terbaru %}<div class="col-6 col-md-4 col-lg-2"><a href="{% url 'galeri:daftar' %}"><img class="img-fluid rounded kotak" src="{{ foto.gambar.url }}" alt="{{ foto.judul }}"></a></div>
+      {% empty %}<p class="text-secondary">Belum ada foto.</p>{% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

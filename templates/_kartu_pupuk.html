@@ -1,0 +1,10 @@
+{% load static %}
+<article class="card h-100 kartu">
+  <img class="card-img-top rasio" src="{% if pupuk.gambar %}{{ pupuk.gambar.url }}{% else %}{% static 'img/tanpa-gambar.svg' %}{% endif %}" alt="{{ pupuk.nama }}">
+  <div class="card-body d-flex flex-column">
+    <div class="mb-2"><span class="badge label-kategori">{{ pupuk.jenis }}</span>{% if not pupuk.tersedia %} <span class="badge text-bg-secondary">Stok habis</span>{% endif %}</div>
+    <h3 class="h5 card-title"><a class="stretched-link judul-tautan" href="{{ pupuk.get_absolute_url }}">{{ pupuk.nama }}</a></h3>
+    <p class="card-text small text-secondary">{{ pupuk.kandungan }}</p>
+    <p class="mt-auto mb-0"><strong>{{ pupuk.harga_rupiah }}</strong> <span class="small text-secondary">/ {{ pupuk.berat }} kg</span></p>
+  </div>
+</article>

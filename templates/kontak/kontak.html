@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block judul %}Kontak{% endblock %}
+{% block isi %}
+<div class="kepala"><div class="container"><h1>Hubungi Kami</h1><p class="mb-0">Mau tanya stok atau jenis pupuk? Tulis di sini.</p></div></div>
+<div class="container py-4">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="card kartu"><div class="card-body">
+        <h2 class="h5">Informasi kontak</h2>
+        <dl class="mb-0 text-break">
+          <dt>Alamat</dt><dd>{{ SITUS.alamat }}</dd>
+          <dt>Email</dt><dd>{{ SITUS.email }}</dd>
+          <dt>Telepon</dt><dd>{{ SITUS.telepon }}</dd>
+          <dt>Instagram</dt><dd>{{ SITUS.instagram }}</dd>
+          <dt>Jam operasional</dt><dd class="mb-0">{{ SITUS.jam }}</dd>
+        </dl>
+      </div></div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card kartu"><div class="card-body p-4">
+        <h2 class="h5 mb-3">Formulir pesan</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "_field.html" %}
+          <button class="btn btn-success">Kirim pesan</button>
+        </form>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

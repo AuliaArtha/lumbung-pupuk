@@ -1,0 +1,12 @@
+{% load situs %}
+{% if halaman.paginator.num_pages > 1 %}
+<nav aria-label="Navigasi halaman" class="mt-4">
+  <ul class="pagination justify-content-center flex-wrap">
+    {% if halaman.has_previous %}<li class="page-item"><a class="page-link" href="{% url_halaman halaman.previous_page_number %}">‹ Sebelumnya</a></li>{% endif %}
+    {% for n in halaman.paginator.page_range %}
+      <li class="page-item {% if n == halaman.number %}active{% endif %}"><a class="page-link" href="{% url_halaman n %}">{{ n }}</a></li>
+    {% endfor %}
+    {% if halaman.has_next %}<li class="page-item"><a class="page-link" href="{% url_halaman halaman.next_page_number %}">Berikutnya ›</a></li>{% endif %}
+  </ul>
+</nav>
+{% endif %}

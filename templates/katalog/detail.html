@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static situs %}
+{% block judul %}{{ pupuk.nama }}{% endblock %}
+{% block isi %}
+<div class="container py-4">
+  <a href="{% url 'katalog:daftar' %}">← Kembali ke katalog</a>
+  <div class="row g-4 mt-1">
+    <div class="col-md-6"><img class="img-fluid rounded w-100" src="{% if pupuk.gambar %}{{ pupuk.gambar.url }}{% else %}{% static 'img/tanpa-gambar.svg' %}{% endif %}" alt="{{ pupuk.nama }}"></div>
+    <div class="col-md-6">
+      <span class="badge label-kategori">{{ pupuk.jenis }}</span>
+      <h1 class="h2 mt-2">{{ pupuk.nama }}</h1>
+      <p class="h4">{{ pupuk.harga_rupiah }} <span class="fs-6 text-secondary">/ {{ pupuk.berat }} kg (harga contoh)</span></p>
+      <table class="table table-sm">
+        <tr><th>Kandungan</th><td>{{ pupuk.kandungan }}</td></tr>
+        <tr><th>Stok</th><td>{% if pupuk.tersedia %}Tersedia{% else %}Habis{% endif %}</td></tr>
+        <tr><th>Ditambahkan oleh</th><td>{{ pupuk.penambah.username }}</td></tr>
+      </table>
+      <a class="btn btn-success" href="{% url 'kontak:kontak' %}?produk={{ pupuk.slug }}">Tanya produk ini</a>
+      {% if pupuk|bisa_dikelola:user %}
+        <a class="btn btn-outline-primary" href="{% url 'katalog:ubah' pupuk.slug %}">Ubah</a>
+        <a class="btn btn-outline-danger" href="{% url 'katalog:hapus' pupuk.slug %}">Hapus</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="kotak-baca mt-4">
+    <h2 class="judul-seksi">Keterangan</h2>{{ pupuk.deskripsi|linebreaks }}
+    <h2 class="judul-seksi mt-4">Cara pakai</h2>{{ pupuk.cara_pakai|linebreaks }}
+  </div>
+  {% if sejenis %}
+    <h2 class="judul-seksi mt-5">Pupuk sejenis</h2>
+    <div class="row g-4">{% for pupuk in sejenis %}<div class="col-md-6 col-lg-4">{% include "_kartu_pupuk.html" %}</div>{% endfor %}</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block judul %}Konfirmasi Hapus{% endblock %}
+{% block isi %}
+<div class="container py-5 kotak-sempit">
+  <div class="card kartu border-danger">
+    <div class="card-body p-4 text-center">
+      <h1 class="h4">Hapus {{ jenis }} ini?</h1>
+      <p class="fw-semibold">“{{ nama }}”</p>
+      <p class="text-secondary">Data yang dihapus tidak dapat dikembalikan.</p>
+      <form method="post" class="d-flex justify-content-center gap-2">
+        {% csrf_token %}
+        <a class="btn btn-outline-secondary" href="{{ batal }}">Batal</a>
+        <button class="btn btn-danger">Ya, hapus</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block judul %}Daftar Akun{% endblock %}
+{% block isi %}
+<div class="container py-5 kotak-sempit">
+  <div class="card kartu"><div class="card-body p-4">
+    <h1 class="h3 mb-3">Daftar Akun</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "_field.html" %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="btn btn-success w-100">Daftar</button>
+    </form>
+    <p class="text-center small mt-3 mb-0"><a href="{% url 'akun:login' %}">Sudah punya akun? Masuk</a></p>
+  </div></div>
+</div>
+{% endblock %}

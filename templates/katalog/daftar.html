@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block judul %}Katalog{% endblock %}
+{% block isi %}
+<div class="kepala"><div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div><h1>Katalog Pupuk</h1><p class="mb-0">{% if aktif %}Jenis: {{ aktif.nama }}{% else %}Semua jenis{% endif %}</p></div>
+  {% if user.is_authenticated %}<a class="btn btn-warning" href="{% url 'katalog:tambah' %}">+ Tambah produk</a>{% endif %}
+</div></div>
+<div class="container py-4">
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="btn btn-sm {% if not aktif %}btn-success{% else %}btn-outline-success{% endif %}" href="{% url 'katalog:daftar' %}">Semua</a>
+    {% for j in jenis_list %}<a class="btn btn-sm {% if aktif == j %}btn-success{% else %}btn-outline-success{% endif %}" href="?jenis={{ j.slug }}">{{ j.nama }}</a>{% endfor %}
+  </div>
+  <div class="row g-4">
+    {% for pupuk in halaman %}<div class="col-md-6 col-lg-4">{% include "_kartu_pupuk.html" %}</div>
+    {% empty %}<p class="text-secondary">Belum ada produk pada jenis ini.</p>{% endfor %}
+  </div>
+  {% include "_pagination.html" %}
+  <p class="small text-secondary mt-3">Harga yang tertera hanya contoh.</p>
+</div>
+{% endblock %}

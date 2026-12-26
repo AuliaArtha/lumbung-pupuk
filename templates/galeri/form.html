@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block judul %}{{ judul_halaman }}{% endblock %}
+{% block isi %}
+<div class="container py-4 kotak-baca">
+  <div class="card kartu"><div class="card-body p-4">
+    <h1 class="h3 mb-3">{{ judul_halaman }}</h1>
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+      {% include "_field.html" %}
+      <button class="btn btn-success">Simpan</button>
+      <a class="btn btn-outline-secondary" href="{% url 'galeri:daftar' %}">Batal</a>
+    </form>
+  </div></div>
+</div>
+{% endblock %}
